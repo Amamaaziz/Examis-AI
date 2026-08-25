@@ -3,7 +3,6 @@ const links = [
   { href: "#how", label: "How It Works" },
   { href: "#demo", label: "Demo" },
   { href: "#team", label: "Team" },
-  { href: "#download-resources", label: "Download" },
 ];
 
 export default function Nav({ theme, setTheme, drawerOpen, setDrawerOpen }) {
@@ -31,9 +30,9 @@ export default function Nav({ theme, setTheme, drawerOpen, setDrawerOpen }) {
             </button>
 
             <div className="nav-right">
-              <a href="#download-resources" className="btn btn-primary">
+              <a href="#demo" className="btn btn-primary">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ marginRight: "2px" }}><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" /><polyline points="7 10 12 15 17 10" /><line x1="12" y1="15" x2="12" y2="3" /></svg>
-                Download App
+                Try Demo
               </a>
             </div>
 
@@ -49,7 +48,7 @@ export default function Nav({ theme, setTheme, drawerOpen, setDrawerOpen }) {
         {links.map((l) => (
           <a key={l.href} href={l.href} onClick={closeDrawer}>{l.label}</a>
         ))}
-        <a href="#download-resources" className="btn btn-primary" style={{ marginTop: "16px" }} onClick={closeDrawer}>Download App</a>
+        <a href="#demo" className="btn btn-primary" style={{ marginTop: "16px" }} onClick={closeDrawer}>Try Demo</a>
       </div>
     </>
   );

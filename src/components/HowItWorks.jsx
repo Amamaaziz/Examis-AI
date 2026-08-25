@@ -69,7 +69,7 @@ export default function HowItWorks() {
       <div className="wrap">
         <div className="section-head animated-list-item">
           <span className="eyebrow">Simple Workflow</span>
-          <h2>6 Steps to <span style={{ background: "linear-gradient(90deg, #3b82f6, #a855f7)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>Perfect Papers</span></h2>
+          <h2>6 Steps to <span style={{ color: "#3b82f6" }}>Perfect Papers</span></h2>
           <p>Our streamlined process gets you from syllabus to examination paper in minutes</p>
         </div>
 
@@ -84,7 +84,7 @@ export default function HowItWorks() {
         </div>
 
         <div className="how-cta animated-list-item">
-          <a href="#download-resources" className="btn btn-outline">Get Started Now</a>
+          <a href="#demo" className="btn btn-outline">Get Started Now</a>
         </div>
       </div>
     </section>

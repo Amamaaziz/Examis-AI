@@ -9,7 +9,6 @@ import BloomSection from "./components/BloomSection";
 import Features from "./components/Features";
 import HowItWorks from "./components/HowItWorks";
 import Team from "./components/Team";
-import Downloads from "./components/Downloads";
 import Footer from "./components/Footer";
 
 export default function App() {
@@ -78,7 +77,6 @@ export default function App() {
       <Features />
       <HowItWorks />
       <Team />
-      <Downloads />
       <Footer />
     </div>
   );

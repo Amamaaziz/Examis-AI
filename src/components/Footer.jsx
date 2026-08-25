@@ -16,7 +16,7 @@ export default function Footer() {
             </div>
           </div>
 
-          <div className="ft-col span-2">
+          <div className="ft-col span-3">
             <h3>Product</h3>
             <ul>
               <li><a href="#features">Features</a></li>
@@ -25,20 +25,11 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div className="ft-col span-2">
+          <div className="ft-col span-3">
             <h3>Company</h3>
             <ul>
               <li><a href="#team">About Us</a></li>
-              <li><a href="#download-resources">Contact</a></li>
-            </ul>
-          </div>
-
-          <div className="ft-col span-3">
-            <h3>Resources</h3>
-            <ul>
-              <li><a href="#download-resources">Downloads</a></li>
-              <li><a href="#download-resources">Documentation</a></li>
-              <li><a href="#download-resources">Support</a></li>
+              <li><a href="mailto:support@examisai.com">Contact</a></li>
             </ul>
           </div>
         </div>
