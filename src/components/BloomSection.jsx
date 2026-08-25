@@ -2,12 +2,9 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "motion/react";
 import { taxonomyData } from "../data";
 
-const levels = ["Remember", "Understand", "Apply", "Analyze", "Evaluate", "Create"];
-
-/* Small stroke icons, one per Bloom's level. Kept inline (no new icon deps),
-   matching the style already used across Features.jsx / HowItWorks.jsx. */
+/* Small stroke icons, one per Bloom's level. */
 const icon = (path) =>
-  function Icon({ size = 22 }) {
+  function Icon({ size = 20 }) {
     return (
       <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         {path}
@@ -25,30 +22,33 @@ const ICONS = {
 };
 
 const CopyIcon = () => (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
     <rect x="9" y="9" width="12" height="12" rx="2" /><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
   </svg>
 );
 
-const DotsIcon = () => (
-  <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><circle cx="5" cy="12" r="1.6" /><circle cx="12" cy="12" r="1.6" /><circle cx="19" cy="12" r="1.6" /></svg>
-);
+/* Rendered top → bottom. Widths shrink going up so the stack reads as an
+   ascending pyramid — the classic Bloom's shape: broad foundational thinking
+   at the base, narrowing toward complex, higher-order thinking at the top. */
+const order = [
+  { level: "Create", pct: 46 },
+  { level: "Evaluate", pct: 58 },
+  { level: "Analyze", pct: 70 },
+  { level: "Apply", pct: 82 },
+  { level: "Understand", pct: 91 },
+  { level: "Remember", pct: 100 },
+];
+
+const stepNumber = { Remember: 1, Understand: 2, Apply: 3, Analyze: 4, Evaluate: 5, Create: 6 };
 
 export default function BloomSection() {
-  const [activeLevel, setActiveLevel] = useState(null);
+  const [active, setActive] = useState("Apply");
   const [copied, setCopied] = useState(false);
+  const data = taxonomyData[active];
+  const ActiveIcon = ICONS[active];
 
-  const active = activeLevel ? taxonomyData[activeLevel] : null;
-  const others = levels.filter((l) => l !== activeLevel);
-
-  const handleBackgroundClick = (e) => {
-    if (e.target === e.currentTarget) setActiveLevel(null);
-  };
-
-  const handleCopy = (e, level) => {
-    e.stopPropagation();
-    const text = taxonomyData[level].sample;
-    if (navigator.clipboard) navigator.clipboard.writeText(text).catch(() => {});
+  const handleCopy = () => {
+    if (navigator.clipboard) navigator.clipboard.writeText(data.sample).catch(() => {});
     setCopied(true);
     setTimeout(() => setCopied(false), 1500);
   };
@@ -67,83 +67,58 @@ export default function BloomSection() {
           <p>Click on each level to explore sample questions and understand how our AI aligns with educational standards</p>
         </div>
 
-        <div className="bloom-carousel animated-list-item" onClick={handleBackgroundClick}>
-          <motion.div layout className="bloom-carousel-inner">
-            <AnimatePresence mode="popLayout">
-              {active && (
-                <motion.div
-                  key={activeLevel}
-                  layoutId={activeLevel}
-                  className="bloom-expanded"
-                  style={{ background: active.color }}
-                  transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
+        <div className="bloom-widget animated-list-item">
+          <div className="bloom-pyramid">
+            {order.map(({ level, pct }) => {
+              const Icon = ICONS[level];
+              const isActive = active === level;
+              return (
+                <div
+                  key={level}
+                  onClick={() => setActive(level)}
+                  className={`bloom-step${isActive ? " active" : ""}`}
+                  style={{ width: `${pct}%` }}
                 >
-                  <div className="bloom-expanded-top">
-                    <div className="bloom-expanded-icon">{ICONS[activeLevel]({ size: 26 })}</div>
-                    <motion.button
-                      initial={{ opacity: 0, scale: 0.8 }}
-                      animate={{ opacity: 1, scale: 1 }}
-                      type="button"
-                      className="bloom-copy-btn"
-                      onClick={(e) => handleCopy(e, activeLevel)}
-                    >
-                      {copied ? "Copied!" : "Copy Question"} <CopyIcon />
-                    </motion.button>
-                  </div>
+                  <span className="bloom-step-icon"><Icon size={17} /></span>
+                  <span className="bloom-step-label">{level}</span>
+                  <span className="bloom-step-num">{stepNumber[level]}</span>
+                </div>
+              );
+            })}
+          </div>
 
-                  <div className="bloom-expanded-body">
-                    <h3>{active.title}</h3>
-                    <div className="bloom-subtitle-on-color">{active.subtitle}</div>
-
-                    <div className="bloom-verbs-list">
-                      {active.verbs.map((v) => (
-                        <span className="bloom-verb-tag on-color" key={v}>{v}</span>
-                      ))}
-                    </div>
-
-                    <div className="bloom-sample-box on-color">
-                      <div className="bloom-sample-label on-color">Sample Question</div>
-                      <div className="bloom-sample-text on-color">{active.sample}</div>
-                    </div>
-                  </div>
-
-                  <button
-                    type="button"
-                    className="bloom-close-btn"
-                    onClick={(e) => { e.stopPropagation(); setActiveLevel(null); }}
-                  >
-                    Close
+          <div className="bloom-detail">
+            <AnimatePresence mode="wait">
+              <motion.div
+                key={active}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0, y: -10 }}
+                transition={{ duration: 0.22, ease: "easeOut" }}
+              >
+                <div className="bloom-detail-top">
+                  <span className="bloom-detail-icon"><ActiveIcon size={24} /></span>
+                  <button type="button" className="bloom-detail-copy" onClick={handleCopy}>
+                    {copied ? "Copied!" : "Copy Question"} <CopyIcon />
                   </button>
-                </motion.div>
-              )}
-            </AnimatePresence>
+                </div>
 
-            <motion.div layout className={`bloom-grid${activeLevel ? " active" : ""}`}>
-              {(activeLevel ? others : levels).map((level) => {
-                const d = taxonomyData[level];
-                const Icon = ICONS[level];
-                return (
-                  <motion.div
-                    key={level}
-                    layoutId={level}
-                    onClick={(e) => { e.stopPropagation(); setActiveLevel(level); }}
-                    transition={{ type: "spring", bounce: 0.2, duration: 0.6 }}
-                    className="bloom-card"
-                    style={{ background: d.color }}
-                  >
-                    <div className="bloom-card-top">
-                      <Icon size={activeLevel ? 18 : 24} />
-                      <span className="bloom-card-dots"><DotsIcon /></span>
-                    </div>
-                    <div>
-                      <h4 className="bloom-card-title">{level}</h4>
-                      <div className="bloom-card-sub">{d.verbs.slice(0, 2).join(" · ")}</div>
-                    </div>
-                  </motion.div>
-                );
-              })}
-            </motion.div>
-          </motion.div>
+                <h3>{data.title}</h3>
+                <p className="bloom-detail-sub">{data.subtitle}</p>
+
+                <div className="bloom-detail-verbs">
+                  {data.verbs.map((v) => (
+                    <span className="bloom-detail-verb" key={v}>{v}</span>
+                  ))}
+                </div>
+
+                <div className="bloom-detail-sample">
+                  <div className="label">Sample Question</div>
+                  <div className="text">{data.sample}</div>
+                </div>
+              </motion.div>
+            </AnimatePresence>
+          </div>
         </div>
       </div>
     </section>
