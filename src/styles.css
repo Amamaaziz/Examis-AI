@@ -85,6 +85,7 @@
 .examis .btn-primary:hover { transform: translateY(-2px); }
 .examis .btn-outline { background: var(--bg-card); color: var(--ink); border: 1.5px solid var(--border-color); }
 .examis .btn-outline:hover { border-color: var(--gray-500); background: var(--gray-50); }
+.examis .btn-pill { border-radius: 999px; padding: 11px 24px; }
 .examis .btn-green { background: var(--green); color: #fff; }
 .examis .btn-green:hover { transform: translateY(-2px); }
 .examis .menu-toggle { display: none; flex-direction: column; justify-content: space-between; width: 24px; height: 18px; z-index: 110; cursor: pointer; }
@@ -126,6 +127,7 @@
 .examis .gen-result .row { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
 .examis .gen-result .label { color: #059669; font-weight: 600; font-size: 14px; }
 .examis[data-theme="dark"] .gen-result .label { color: #34d399; }
+.examis[data-theme="dark"] .byok-mock-badge { background: #064e3b; color: #34d399; }
 .examis .pill-analyze { background: var(--green); color: #fff; font-size: 12px; font-weight: 600; padding: 5px 12px; border-radius: 8px; }
 .examis .gen-result .q { font-size: 14px; color: var(--ink-2); }
 .examis .term-tip { position: relative; border-bottom: 1px dashed var(--gray-500); cursor: help; }
@@ -216,12 +218,76 @@
 }
 
 /* FEATURES */
-.examis .features-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 24px; }
-.examis .feature-card { position: relative; overflow: hidden; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; padding: 32px 26px; transition: transform .3s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.3s; }
-.examis .feature-card:hover { transform: translateY(-6px); border-color: var(--blue-light); }
-.examis .feature-ic { width: 52px; height: 52px; border-radius: 14px; display: flex; align-items: center; justify-content: center; color: #fff; margin-bottom: 20px; position: relative; z-index: 2; }
-.examis .feature-card h3 { font-size: 19px; font-weight: 700; margin: 0 0 10px; color: var(--ink); position: relative; z-index: 2; }
-.examis .feature-card p { font-size: 14.5px; color: var(--gray-600); line-height: 1.6; margin: 0; position: relative; z-index: 2; }
+.examis .feature-story { display: flex; flex-direction: column; margin-top: 40px; }
+.examis .story-row { display: flex; align-items: center; gap: 64px; padding: 56px 0; border-bottom: 1px solid var(--border-color); }
+.examis .story-row:last-child { border-bottom: none; padding-bottom: 0; }
+.examis .story-row.reverse { flex-direction: row-reverse; }
+.examis .story-visual, .examis .story-text { flex: 1; min-width: 0; }
+
+.examis .story-visual { position: relative; }
+.examis .story-visual::before { content: ''; position: absolute; width: 240px; height: 240px; border-radius: 50%; filter: blur(60px); z-index: 0; pointer-events: none; }
+.examis .story-visual-blue::before { background: rgba(37, 99, 235, .14); top: -30px; left: -20px; }
+.examis .story-visual-light::before { background: rgba(59, 130, 246, .14); bottom: -30px; right: -20px; }
+.examis .story-visual > * { position: relative; z-index: 1; }
+
+.examis .story-tag { display: flex; align-items: center; gap: 10px; margin-bottom: 14px; }
+.examis .story-index { width: 26px; height: 26px; border-radius: 50%; background: var(--blue-50); color: var(--blue); font-size: 11.5px; font-weight: 800; display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+.examis .spotlight-eyebrow { font-size: 12px; font-weight: 700; color: var(--blue); text-transform: uppercase; letter-spacing: .6px; }
+.examis .story-text h3 { display: flex; align-items: center; gap: 12px; font-size: 30px; font-weight: 800; margin: 0 0 16px; color: var(--ink); line-height: 1.2; }
+.examis .story-text h3 svg { color: var(--blue); flex-shrink: 0; }
+.examis .story-text p { font-size: 16px; color: var(--gray-600); line-height: 1.7; margin: 0; max-width: 480px; }
+
+.examis .spotlight-window { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; overflow: hidden; max-width: 480px; }
+.examis .spotlight-window-bar { display: flex; align-items: center; gap: 6px; padding: 12px 18px; background: var(--blue-50); border-bottom: 1px solid var(--border-color); }
+.examis .dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.examis .dot-red { background: #ef4444; }
+.examis .dot-yellow { background: #f59e0b; }
+.examis .dot-green { background: #22c55e; }
+.examis .spotlight-window-title { margin-left: 8px; font-size: 11.5px; font-weight: 600; color: var(--gray-500); }
+.examis .spotlight-window-body { padding: 24px; }
+
+.examis .clo-chain { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+.examis .chain-chip { background: var(--bg-body); border: 1px solid var(--border-color); padding: 8px 14px; border-radius: 999px; font-size: 12.5px; font-weight: 600; color: var(--ink); white-space: nowrap; }
+.examis .chain-chip.active { background: var(--blue); color: #fff; border-color: var(--blue); }
+.examis .chain-arrow { width: 22px; height: 22px; border-radius: 50%; background: var(--bg-body); border: 1px solid var(--border-color); color: var(--blue); flex-shrink: 0; display: flex; align-items: center; justify-content: center; }
+.examis .clo-meta { display: flex; gap: 26px; margin-top: 20px; padding-top: 18px; border-top: 1px solid var(--border-color); }
+.examis .clo-meta-item { display: flex; flex-direction: column; }
+.examis .clo-meta-item strong { font-size: 20px; font-weight: 800; color: var(--blue); line-height: 1.15; }
+.examis .clo-meta-item span { font-size: 11px; color: var(--gray-500); margin-top: 2px; }
+
+.examis .byok-mock-row { display: flex; align-items: center; gap: 12px; background: var(--bg-body); border: 1px solid var(--border-color); border-radius: 12px; padding: 14px 18px; }
+.examis .byok-mock-lock { color: var(--blue); flex-shrink: 0; display: flex; }
+.examis .byok-mock-input { font-family: 'Courier New', monospace; letter-spacing: 2px; color: var(--gray-500); font-size: 13.5px; flex: 1; display: flex; align-items: center; }
+.examis .byok-mock-cursor { display: inline-block; width: 2px; height: 15px; background: var(--blue); margin-left: 3px; animation: blinkCursor 1s steps(1) infinite; }
+.examis .byok-mock-footer { display: flex; align-items: center; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.examis .byok-mock-badge { display: inline-flex; align-items: center; gap: 6px; background: #dcfce7; color: #16a34a; font-size: 12px; font-weight: 700; padding: 5px 12px; border-radius: 999px; }
+.examis .pulse-dot { width: 7px; height: 7px; border-radius: 50%; background: #16a34a; display: inline-block; animation: pulseDot 1.6s ease-in-out infinite; }
+.examis .byok-mock-note { font-size: 12px; color: var(--gray-500); }
+
+@keyframes blinkCursor { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+@keyframes pulseDot { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+.examis .feature-marquee { overflow: hidden; margin-top: 56px; border-top: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 26px 0; }
+.examis .marquee-track { display: flex; gap: 18px; width: max-content; animation: marqueeScroll 30s linear infinite; }
+.examis .feature-marquee:hover .marquee-track { animation-play-state: paused; }
+@keyframes marqueeScroll { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+.examis .marquee-chip { display: flex; align-items: center; gap: 14px; background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 16px; padding: 16px 22px; white-space: nowrap; flex-shrink: 0; min-width: 300px; }
+.examis .marquee-icon { width: 40px; height: 40px; border-radius: 50%; display: flex; align-items: center; justify-content: center; flex-shrink: 0; border: 1px solid; }
+.examis .marquee-chip strong { display: block; font-size: 14px; font-weight: 700; color: var(--ink); margin-bottom: 2px; white-space: normal; }
+.examis .marquee-chip span { font-size: 12.5px; color: var(--gray-600); white-space: normal; }
+
+@media (max-width: 860px) {
+  .examis .story-row, .examis .story-row.reverse { flex-direction: column; gap: 32px; padding: 40px 0; }
+  .examis .spotlight-window { max-width: 100%; }
+  .examis .story-text p { max-width: 100%; }
+  .examis .story-text h3 { font-size: 24px; }
+}
+
+/* tighter vertical rhythm for this section specifically */
+.examis #features { padding-top: clamp(24px, 4vw, 40px); }
+.examis #features .section-head { margin-bottom: 26px; }
+.examis #features .feature-story { margin-top: 0; }
+.examis #features .story-row:first-child { padding-top: 20px; }
 
 /* HOW IT WORKS */
 .examis .steps-row { display: grid; grid-template-columns: repeat(6, 1fr); position: relative; margin-bottom: 40px; gap: 16px; }
@@ -239,17 +305,29 @@
 @media(max-width:600px) { .examis .steps-row { grid-template-columns: 1fr; gap: 40px; } }
 
 /* TEAM */
-.examis .team-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 24px; }
-.examis .team-card { background: var(--bg-card); border: 1px solid var(--border-color); border-radius: 18px; overflow: hidden; transition: transform .2s ease, border-color .2s ease; }
-.examis .team-card:hover { transform: translateY(-4px); border-color: var(--blue-light); }
-.examis .team-photo { width: 100%; aspect-ratio: 1/1; object-fit: cover; }
-.examis .team-info { padding: 20px; }
-.examis .team-info h4 { font-size: 18px; font-weight: 700; margin: 0 0 4px; }
-.examis .team-info .role { color: var(--blue); font-weight: 600; font-size: 14px; margin-bottom: 10px; }
-.examis .team-info .bio { font-size: 13.5px; color: var(--gray-600); line-height: 1.55; margin-bottom: 14px; }
-.examis .team-socials { display: flex; gap: 10px; }
-.examis .team-socials a { width: 32px; height: 32px; border-radius: 50%; background: var(--gray-50); display: flex; align-items: center; justify-content: center; color: var(--gray-600); transition: background .2s, color .2s; }
+.examis .team-fan-list { display: flex; align-items: flex-start; justify-content: center; flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; margin-top: 48px; padding: 4px 4px 8px; }
+.examis .team-fan-col { width: 260px; flex-shrink: 0; display: flex; flex-direction: column; align-items: center; text-align: center; margin-left: -55px; }
+.examis .team-fan-col:first-child { margin-left: 0; }
+.examis .team-fan-avatar { width: 190px; height: 190px; border-radius: 50%; overflow: hidden; border: 5px solid; box-sizing: border-box; }
+.examis .team-fan-avatar.center { width: 244px; height: 244px; }
+.examis .team-fan-avatar img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .3s ease; }
+.examis .team-fan-col:hover .team-fan-avatar img { transform: scale(1.1); }
+
+.examis .team-fan-info { margin-top: 16px; }
+.examis .team-fan-info h4 { font-size: 16px; font-weight: 700; margin: 0 0 3px; color: var(--ink); }
+.examis .team-fan-info .role { color: var(--blue); font-weight: 600; font-size: 13px; margin-bottom: 8px; }
+.examis .team-fan-info .bio { font-size: 12.5px; color: var(--gray-600); line-height: 1.5; margin-bottom: 12px; }
+.examis .team-socials { display: flex; gap: 8px; justify-content: center; }
+.examis .team-socials a { width: 30px; height: 30px; border-radius: 50%; background: var(--gray-50); display: flex; align-items: center; justify-content: center; color: var(--gray-600); transition: background .2s, color .2s; }
 .examis .team-socials a:hover { background: var(--blue); color: #fff; }
+
+@media (max-width: 700px) {
+  .examis .team-fan-col { width: 165px; margin-left: -34px; }
+  .examis .team-fan-avatar { width: 125px; height: 125px; }
+  .examis .team-fan-avatar.center { width: 160px; height: 160px; }
+  .examis .team-fan-info h4 { font-size: 13px; }
+  .examis .team-fan-info .role, .examis .team-fan-info .bio { display: none; }
+}
 
 /* DOWNLOADS */
 .examis .dl-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; margin-top: 20px; }
