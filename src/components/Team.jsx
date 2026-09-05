@@ -6,19 +6,19 @@ const Email = () => (<svg width="15" height="15" viewBox="0 0 24 24" fill="none"
 
 const team = [
   {
-    name: "Your Name", role: "Founder", bio: "Add a short one-line bio here",
+    name: "Aneeza Ahmad", role: "AI/ML Engineer", bio: "Add a short one-line bio here",
         photo: "https://res.cloudinary.com/r2fk1fws/image/upload/v1785581019/nexbyte/images/atjygkb4f958jvrnuqtr.png",
 
     socials: [["GitHub", <Github />], ["LinkedIn", <LinkedIn />], ["Email", <Email />]],
   },
   {
-    name: "Second Name", role: "Co-Founder", bio: "Add a short one-line bio here",
+    name: "Syed Muhammad Mobasil", role: "Flutter App Developer", bio: "Add a short one-line bio here",
         photo: "https://res.cloudinary.com/r2fk1fws/image/upload/v1785584669/nexbyte/images/kffv4cofjh9d2ipmwinj.png",
 
     socials: [["GitHub", <Github />], ["LinkedIn", <LinkedIn />], ["Email", <Email />]],
   },
   {
-    name: "Third Name", role: "Lead Engineer", bio: "Add a short one-line bio here",
+    name: "Amama Aziz", role: "Web Developer", bio: "Add a short one-line bio here",
     photo: "https://res.cloudinary.com/r2fk1fws/image/upload/v1785575840/nexbyte/images/j6z5gtwfcxqyo1ol3jib.jpg",
     socials: [["GitHub", <Github />], ["LinkedIn", <LinkedIn />], ["Email", <Email />]],
   },
