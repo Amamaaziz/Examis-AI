@@ -48,9 +48,37 @@ export default function Features() {
         </div>
 
         <div className="feature-story">
-          {/* Row 1 — CLO Mapping */}
+          {/* Row 1 — BYOK */}
           <div className="story-row animated-list-item">
             <div className="story-visual story-visual-blue">
+              <div className="spotlight-window">
+                <div className="spotlight-window-bar">
+                  <span className="dot dot-red"></span><span className="dot dot-yellow"></span><span className="dot dot-green"></span>
+                  <span className="spotlight-window-title">API Settings</span>
+                </div>
+                <div className="spotlight-window-body">
+                  <div className="byok-mock-row">
+                    <span className="byok-mock-lock"><LockIcon /></span>
+                    <span className="byok-mock-input">AIzaSy••••••••••••••••<span className="byok-mock-cursor"></span></span>
+                  </div>
+                  <div className="byok-mock-footer">
+                    <span className="byok-mock-badge"><span className="pulse-dot"></span>Unlocked</span>
+                    <span className="byok-mock-note">Stored locally · never sent to our servers</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="story-text">
+              <div className="story-tag"><span className="story-index">01</span><span className="spotlight-eyebrow">Privacy By Design</span></div>
+              <h3><KeyIcon /> BYOK — Bring Your Own Key</h3>
+              <p>Examis AI never ships with a shared API budget. Every user connects their own Gemini key — paste it once and every feature unlocks instantly. Your key lives only on your device and is never transmitted to or stored on our servers.</p>
+            </div>
+          </div>
+
+          {/* Row 2 — CLO Mapping (reversed) */}
+          <div className="story-row reverse animated-list-item">
+            <div className="story-visual story-visual-light">
               <div className="spotlight-window">
                 <div className="spotlight-window-bar">
                   <span className="dot dot-red"></span><span className="dot dot-yellow"></span><span className="dot dot-green"></span>
@@ -74,37 +102,9 @@ export default function Features() {
             </div>
 
             <div className="story-text">
-              <div className="story-tag"><span className="story-index">01</span><span className="spotlight-eyebrow">Curriculum Alignment</span></div>
+              <div className="story-tag"><span className="story-index">02</span><span className="spotlight-eyebrow">Curriculum Alignment</span></div>
               <h3><LinkIcon /> CLO Mapping & Traceability</h3>
               <p>Every question your instructors write or generate is automatically traced back to a Course Learning Outcome — and up from there to your Program Learning Outcomes. No spreadsheets, no manual tagging, no accreditation scramble at review time.</p>
-            </div>
-          </div>
-
-          {/* Row 2 — BYOK (reversed) */}
-          <div className="story-row reverse animated-list-item">
-            <div className="story-visual story-visual-light">
-              <div className="spotlight-window">
-                <div className="spotlight-window-bar">
-                  <span className="dot dot-red"></span><span className="dot dot-yellow"></span><span className="dot dot-green"></span>
-                  <span className="spotlight-window-title">API Settings</span>
-                </div>
-                <div className="spotlight-window-body">
-                  <div className="byok-mock-row">
-                    <span className="byok-mock-lock"><LockIcon /></span>
-                    <span className="byok-mock-input">AIzaSy••••••••••••••••<span className="byok-mock-cursor"></span></span>
-                  </div>
-                  <div className="byok-mock-footer">
-                    <span className="byok-mock-badge"><span className="pulse-dot"></span>Unlocked</span>
-                    <span className="byok-mock-note">Stored locally · never sent to our servers</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            <div className="story-text">
-              <div className="story-tag"><span className="story-index">02</span><span className="spotlight-eyebrow">Privacy By Design</span></div>
-              <h3><KeyIcon /> BYOK — Bring Your Own Key</h3>
-              <p>Examis AI never ships with a shared API budget. Every user connects their own Gemini key — paste it once and every feature unlocks instantly. Your key lives only on your device and is never transmitted to or stored on our servers.</p>
             </div>
           </div>
         </div>

@@ -87,7 +87,6 @@ export default function Hero() {
     <section className="hero">
       <div className="wrap hero-grid">
         <div className="animated-list-item">
-          <span className="eyebrow">✨ AI-Powered Examination Platform</span>
           <h1>Engineering the Future of <span className="accent">Examination Papers</span></h1>
           <p className="lead">Transform syllabus data into globally standardized, perfectly formatted examination papers using AI. Reduce preparation time from hours to minutes.</p>
           <div className="hero-ctas">
@@ -101,9 +100,6 @@ export default function Hero() {
         </div>
 
         <div className="hero-card animated-list-item" ref={cardRef}>
-          <div className="hero-card-badge">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M12 3l1.8 5.4L19 10l-5.2 1.6L12 17l-1.8-5.4L5 10l5.2-1.6L12 3z" fill="currentColor" /></svg>
-          </div>
           <div className="dropzone">
             <div className="ic">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none"><path d="M7 17l10-10M9 7h8v8" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" /></svg>

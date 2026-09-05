@@ -7,17 +7,19 @@ const Email = () => (<svg width="15" height="15" viewBox="0 0 24 24" fill="none"
 const team = [
   {
     name: "Your Name", role: "Founder", bio: "Add a short one-line bio here",
-    photo: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?w=400&h=400&fit=crop&crop=faces",
+        photo: "https://res.cloudinary.com/r2fk1fws/image/upload/v1785581019/nexbyte/images/atjygkb4f958jvrnuqtr.png",
+
     socials: [["GitHub", <Github />], ["LinkedIn", <LinkedIn />], ["Email", <Email />]],
   },
   {
     name: "Second Name", role: "Co-Founder", bio: "Add a short one-line bio here",
-    photo: "https://images.unsplash.com/photo-1633332755192-727a05c4013d?w=400&h=400&fit=crop&crop=faces",
+        photo: "https://res.cloudinary.com/r2fk1fws/image/upload/v1785584669/nexbyte/images/kffv4cofjh9d2ipmwinj.png",
+
     socials: [["GitHub", <Github />], ["LinkedIn", <LinkedIn />], ["Email", <Email />]],
   },
   {
     name: "Third Name", role: "Lead Engineer", bio: "Add a short one-line bio here",
-    photo: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=400&h=400&fit=crop&crop=faces",
+    photo: "https://res.cloudinary.com/r2fk1fws/image/upload/v1785575840/nexbyte/images/j6z5gtwfcxqyo1ol3jib.jpg",
     socials: [["GitHub", <Github />], ["LinkedIn", <LinkedIn />], ["Email", <Email />]],
   },
 ];

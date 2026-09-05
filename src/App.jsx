@@ -3,7 +3,6 @@ import "./styles.css";
 
 import Nav from "./components/Nav";
 import Hero from "./components/Hero";
-import StatsStrip from "./components/StatsStrip";
 import DemoSection from "./components/DemoSection";
 import BloomSection from "./components/BloomSection";
 import Features from "./components/Features";
@@ -71,7 +70,6 @@ export default function App() {
     <div className="examis" ref={rootRef} data-theme={theme === "dark" ? "dark" : undefined}>
       <Nav theme={theme} setTheme={setTheme} drawerOpen={drawerOpen} setDrawerOpen={setDrawerOpen} />
       <Hero />
-      <StatsStrip />
       <DemoSection />
       <BloomSection />
       <Features />
